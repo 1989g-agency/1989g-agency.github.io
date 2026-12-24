@@ -28,7 +28,7 @@ $$('.rise,h2:has(.ln),.end').forEach(e=>rio.observe(e));
 {let d='';for(let i=0;i<200;i++){const h=(6+Math.abs(Math.sin(i*.31)*Math.sin(i*.071+1))*30).toFixed(1);d+=`M${i*2} ${20-h/2}h1.2v${h}h-1.2z`}$('.t3 svg').innerHTML=`<path d="${d}"/>`}
 
 /* scroll scenes */
-const hero={moon:$('.moon'),let:$('.letters'),b:$$('.letters b'),cam:$('.cam'),sky:$('.sky'),pr:$('.palm-r'),wa:$('.water'),cp:$('.hero-copy'),du:$('.dust')};
+const hero={moon:$('.moon'),let:$('.letters'),b:$$('.letters b'),cam:$('.cam'),tl:$('.tl-l'),tr:$('.tl-r'),sky:$('.sky'),pr:$('.palm-r'),wa:$('.water'),cp:$('.hero-copy'),du:$('.dust')};
 let mx=0,my=0,cx=0,cy=0;
 if(matchMedia('(hover:hover)').matches)addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 const S={
@@ -38,6 +38,7 @@ const S={
   hero.b.forEach((b,i)=>b.style.transform=`translateX(${(i-2)*p*w*.035}px)`);
   hero.wa.style.transform=`translateY(${out*40}vh)`;
   hero.cam.style.transform=`translate(${cx*26}px,${cy*10+out*h}px) scale(${1+p*.14})`;
+  hero.tl.style.transform=`translateX(${-p*w*.05+cx*-10}px)`;hero.tr.style.transform=`translateX(${p*w*.05+cx*-10}px)`;
   hero.pr.style.transform=`translate(${cx*60+p*w*.3}px,${cy*30-p*h*.35}px) scale(${1+p*.8})`;
   hero.cp.style.opacity=1-seg(p,.2,.42);hero.cp.style.visibility=p>.45?'hidden':'';hero.cp.style.transform=`translateY(${-p*90}px)`;
   hero.du.style.opacity=1-seg(p,.6,.85);

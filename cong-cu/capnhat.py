@@ -2,7 +2,7 @@
 """Cập nhật trang 1989G: nén video mới, ghép chữ từ noi-dung.txt và tac-pham.txt vào index.html, rồi đăng.
    python3 cong-cu/capnhat.py          làm hết và hỏi trước khi đăng
    python3 cong-cu/capnhat.py --chi-ghep   chỉ xử lý trên máy, không đăng"""
-import html,os,re,subprocess,sys,unicodedata
+import hashlib,html,os,re,subprocess,sys,unicodedata
 from pathlib import Path
 R=Path(__file__).resolve().parent.parent;os.chdir(R)
 os.environ['PATH']=os.pathsep.join([str(Path.home()/'.local/bin'),'/opt/homebrew/bin','/usr/local/bin',os.environ.get('PATH','')])
@@ -79,6 +79,8 @@ def ghep():
     dc=R/'cong-cu/dia-chi.txt';u=dc.read_text().strip().rstrip('/')+'/' if dc.exists() else ''
     s=re.sub(r'(og:url" content=")[^"]*',lambda m:m[1]+u,s)
     s=re.sub(r'(og:image" content=")[^"]*',lambda m:m[1]+u+'assets/i/reel.jpg',s)
+    for f in('style.css','app.js'):
+        h=hashlib.md5((R/f).read_bytes()).hexdigest()[:8];s=re.sub(r'"%s(\?v=\w+)?"'%re.escape(f),'"%s?v=%s"'%(f,h),s)
     (R/'index.html').write_text(s,'utf-8');print('  Đã ghép chữ và %d tác phẩm.'%n);return u
 
 def dang(u):
