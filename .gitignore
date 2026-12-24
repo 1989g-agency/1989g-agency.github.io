@@ -1,0 +1,5 @@
+.DS_Store
+tu-lieu-moi/*
+!tu-lieu-moi/.gitkeep
+cong-cu/tam.*
+__pycache__/

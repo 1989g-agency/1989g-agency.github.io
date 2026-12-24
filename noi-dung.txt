@@ -1,0 +1,51 @@
+# CHỮ TRÊN TRANG WEB
+# Sửa phần sau dấu hai chấm, giữ nguyên tên ở trước. Dòng bắt đầu bằng # là ghi chú.
+# Dấu | là xuống dòng (hoặc sang gạch đầu dòng mới). Sửa xong, bấm đúp "CAP NHAT WEB.command".
+
+# ĐẦU TRANG
+tieu_de_1: Video ngắn, sự kiện,
+tieu_de_2: phim doanh nghiệp.
+gioi_thieu: 1989G là đội quay dựng tại Cần Thơ, giúp thương hiệu của anh chị được nhớ mặt, gọi tên.
+khau_hieu_1: Không quay để có.
+khau_hieu_2: Quay để được nhớ.
+showreel: Trích từ những cảnh 1989G đã quay: thể thao, flycam, căn hộ, lễ tốt nghiệp.
+
+# DỊCH VỤ (các gạch đầu dòng cách nhau bằng dấu | )
+dich_vu: Ba mảng chính
+dich_vu_mo_ta: Chọn một mảng, hoặc gộp cả ba cho một chiến dịch. Mỗi buổi quay đều đi theo kịch bản chi tiết.
+video_ngan: Video ngắn
+video_ngan_mo_ta: Khung dọc cho TikTok, Reels và Shorts. Câu mở đầu giữ người xem, chữ chạy theo lời nói, nhịp cắt theo nội dung.
+video_ngan_gom: Xây kênh TikTok, fanpage | Video review, có lời đọc | Quay và chụp sản phẩm
+su_kien: Quay sự kiện
+su_kien_mo_ta: Sự kiện chỉ diễn ra một lần. Đội quay bắt trọn sân khấu, khách mời và những khoảnh khắc không có trong kịch bản.
+su_kien_gom: Hội thảo, gala, tri ân | Khai trương, khai giảng, tốt nghiệp | Lễ cưới, tiệc gia đình
+doanh_nghiep: Phim doanh nghiệp
+doanh_nghiep_mo_ta: Kể nhà xưởng, con người và cách làm việc của anh chị thành một bộ phim khách hàng xem hết.
+doanh_nghiep_gom: Phim giới thiệu công ty, TVC | Cảnh flycam toàn cảnh | Lời đọc và kịch bản chi tiết
+
+# QUY TRÌNH
+quy_trinh: Từ ý tưởng tới bản giao
+buoc_1: Nghe
+buoc_1_mo_ta: Anh chị kể về thương hiệu, khách hàng và mục tiêu. 1989G hỏi thêm để hiểu đúng việc cần quay.
+buoc_2: Viết
+buoc_2_mo_ta: Kịch bản chi tiết: lời thoại, bối cảnh, danh sách cảnh. Anh chị duyệt trước khi đội lên máy.
+buoc_3: Quay
+buoc_3_mo_ta: Máy chính trên gimbal, đèn, micro, flycam khi cần toàn cảnh. Đội tự lo thiết bị.
+buoc_4: Dựng
+buoc_4_mo_ta: Cắt nhịp, cân màu, chữ chạy, lời đọc, nhạc và hiệu ứng. Anh chị góp ý trên bản nháp.
+buoc_5: Giao
+buoc_5_mo_ta: Bản ngang cho website và màn hình, bản dọc cho TikTok, Reels. Sẵn sàng đăng ngay.
+
+# ĐỘI QUAY
+doi_quay: Cùng một màu áo, cùng một cách làm. Máy trên gimbal, đèn trên chân, flycam trong túi, sẵn sàng cho cả ngày quay.
+
+# ĐẶT LỊCH
+dat_lich: Đập bảng, bắt đầu.
+dat_lich_mo_ta: Điền tấm bảng này rồi gửi cho 1989G. Đội sẽ gọi lại để trao đổi kịch bản và báo giá.
+
+# LIÊN HỆ
+hotline: 0939 98 11 98
+email: brand1989g@gmail.com
+facebook: https://www.facebook.com/1989GAgency
+dia_chi: Đường số 5, KDC Hậu Thạnh Mỹ, | P. Lê Bình, Q. Cái Răng, TP. Cần Thơ
+gio: Thứ Hai đến Thứ Bảy | 8:00 đến 17:30
