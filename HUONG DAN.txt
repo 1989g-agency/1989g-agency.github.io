@@ -4,7 +4,8 @@ THÊM TÁC PHẨM
 1. Đặt tên file video:  Tên tác phẩm - Loại phim.mp4
    Ví dụ:  Khai trương quán phở - Phim sự kiện.mp4
 2. Thả vào thư mục "tu-lieu-moi".
-3. Bấm đúp "CAP NHAT WEB.command". Video được nén, tạo ảnh bìa và đứng đầu cuộn phim.
+3. Bấm đúp "CAP NHAT WEB.command". Video được nén, tạo ảnh bìa và tự vào nhóm hợp với phần "Loại phim"
+   (ví dụ có chữ "sự kiện" thì vào nhóm Sự kiện; phim dọc vào nhóm Video ngắn).
    Video dài hơn 30 giây chỉ lấy 30 giây đầu, nên hãy cắt sẵn đoạn hay nhất.
 
 THAY MỘT VIDEO ĐANG CÓ
@@ -12,7 +13,7 @@ THAY MỘT VIDEO ĐANG CÓ
 Ví dụ reel.mp4 là showreel; sukien.mp4 là nền phần Quay sự kiện.
 
 SỬA CHỮ, HOTLINE, ĐỊA CHỈ:       mở noi-dung.txt
-ĐỔI THỨ TỰ, ẨN, ĐỔI TÊN TÁC PHẨM: mở tac-pham.txt
+ĐỔI NHÓM, THỨ TỰ, ẨN, ĐỔI TÊN TÁC PHẨM: mở tac-pham.txt
 Lưu file rồi bấm đúp "CAP NHAT WEB.command".
 
 Trước khi đăng, trang xem thử tự mở. Chỉ khi gõ c và Enter thì trang mới lên mạng.

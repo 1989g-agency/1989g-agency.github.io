@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=6aa7caef">
+<link rel="stylesheet" href="style.css?v=e39d8af4">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -99,7 +99,7 @@
       <h3 class="huge rise" data-nd="su_kien">Quay sự kiện</h3>
       <div class="cols">
         <p class="rise" data-nd="su_kien_mo_ta">Sự kiện chỉ diễn ra một lần. Đội quay bắt trọn sân khấu, khách mời và những khoảnh khắc không có trong kịch bản.</p>
-        <ul class="rise" data-nd="su_kien_gom"><li>Hội thảo, gala, tri ân</li><li>Khai trương, khai giảng, tốt nghiệp</li><li>Lễ cưới, tiệc gia đình</li></ul>
+        <ul class="rise" data-nd="su_kien_gom"><li>Hội thảo, gala, tri ân</li><li>Khai trương, khai giảng, tốt nghiệp</li><li>Team building, hoạt động nội bộ</li></ul>
       </div>
     </div>
   </article>
@@ -120,25 +120,52 @@
   </article>
 </section>
 
-<section class="works" style="--n:8" id="tac-pham" data-scene="works" aria-labelledby="h-tp">
-  <div class="stage">
+<section class="works" id="tac-pham" aria-labelledby="h-tp">
     <div class="wk-head">
-      <h2 id="h-tp" class="big">Cuộn phim tác phẩm</h2>
-      <p>Bấm vào một khung để xem lớn.</p>
+      <h2 id="h-tp" class="big">Tác phẩm chọn lọc</h2>
+      <p>Bấm vào một phim để xem lớn.</p>
     </div>
-    <div class="strip" tabindex="0" role="group" aria-label="Danh sách tác phẩm, cuộn ngang">
-      <!--TAC-PHAM-->
-      <button class="fr w" data-v="vo"><video src="assets/v/vo.mp4" poster="assets/i/vo.jpg" muted loop playsinline preload="none" data-play></video><span><b>Đối kháng</b>TVC phòng tập võ</span></button>
-      <button class="fr t" data-v="nhan"><video src="assets/v/nhan.mp4" poster="assets/i/nhan.jpg" muted loop playsinline preload="none" data-play></video><span><b>Bộ nhẫn</b>Video ngắn trang sức</span></button>
-      <button class="fr w" data-v="showroom"><video src="assets/v/showroom.mp4" poster="assets/i/showroom.jpg" muted loop playsinline preload="none" data-play></video><span><b>Căn nhà ánh đèn</b>Phim nội thất</span></button>
-      <button class="fr t" data-v="dalat"><video src="assets/v/dalat.mp4" poster="assets/i/dalat.jpg" muted loop playsinline preload="none" data-play></video><span><b>Đường lên Đà Lạt</b>Video du lịch</span></button>
-      <button class="fr w" data-v="le"><video src="assets/v/le.mp4" poster="assets/i/le.jpg" muted loop playsinline preload="none" data-play></video><span><b>Khai giảng, tốt nghiệp</b>Phim sự kiện nhà trường</span></button>
-      <button class="fr t" data-v="monan"><video src="assets/v/monan.mp4" poster="assets/i/monan.jpg" muted loop playsinline preload="none" data-play></video><span><b>Món nóng ven sông</b>Video ngắn nhà hàng</span></button>
-      <button class="fr w" data-v="fly"><video src="assets/v/fly.mp4" poster="assets/i/fly.jpg" muted loop playsinline preload="none" data-play></video><span><b>Mái lá bên sông</b>Flycam du lịch</span></button>
-      <button class="fr w" data-v="nha"><video src="assets/v/nha.mp4" poster="assets/i/nha.jpg" muted loop playsinline preload="none" data-play></video><span><b>Phòng khách buổi sáng</b>Phim bất động sản</span></button>
-      <!--/TAC-PHAM-->
-    </div>
-  </div>
+    <!--TAC-PHAM-->
+    <nav class="wk-nav" aria-label="Nhóm tác phẩm">
+      <a href="#nhom-phim-doanh-nghiep">Phim doanh nghiệp</a>
+      <a href="#nhom-video-ngan">Video ngắn</a>
+      <a href="#nhom-su-kien">Sự kiện</a>
+      <a href="#nhom-khong-gian-du-lich">Không gian, du lịch</a>
+    </nav>
+    <section class="nhom" id="nhom-phim-doanh-nghiep" aria-labelledby="t-phim-doanh-nghiep">
+      <div class="nhom-h rise"><h3 id="t-phim-doanh-nghiep">Phim doanh nghiệp</h3><p>Nhà xưởng, sản phẩm và con người, kể thành phim để khách hàng xem hết.</p></div>
+        <div class="hang n3 rise">
+          <button class="fr" data-v="doi-khang"><video src="assets/v/doi-khang.mp4" poster="assets/i/doi-khang.jpg" muted loop playsinline preload="none" data-play></video><span><b>Đối kháng</b>TVC phòng tập võ</span></button>
+          <button class="fr" data-v="cau-hang"><video src="assets/v/cau-hang.mp4" poster="assets/i/cau-hang.jpg" muted loop playsinline preload="none" data-play></video><span><b>Cẩu máy vào nhà xưởng</b>Phim doanh nghiệp vận tải</span></button>
+          <button class="fr" data-v="lua-gao"><video src="assets/v/lua-gao.mp4" poster="assets/i/lua-gao.jpg" muted loop playsinline preload="none" data-play></video><span><b>Từ đồng lúa đến kho gạo</b>TVC doanh nghiệp gạo</span></button>
+        </div>
+    </section>
+    <section class="nhom" id="nhom-video-ngan" aria-labelledby="t-video-ngan">
+      <div class="nhom-h rise"><h3 id="t-video-ngan">Video ngắn</h3><p>Khung dọc cho TikTok, Reels và Shorts.</p></div>
+        <div class="hang d4 rise">
+          <button class="fr" data-v="nhat-binh"><video src="assets/v/nhat-binh.mp4" poster="assets/i/nhat-binh.jpg" muted loop playsinline preload="none" data-play></video><span><b>Nhật bình giữa chợ đêm</b>Video ngắn cổ phục</span></button>
+          <button class="fr" data-v="ao-dai-vang"><video src="assets/v/ao-dai-vang.mp4" poster="assets/i/ao-dai-vang.jpg" muted loop playsinline preload="none" data-play></video><span><b>Áo dài và kiềng vàng</b>Video ngắn trang sức</span></button>
+          <button class="fr" data-v="banh-phong"><video src="assets/v/banh-phong.mp4" poster="assets/i/banh-phong.jpg" muted loop playsinline preload="none" data-play></video><span><b>Nghề bánh phồng tôm</b>Video ngắn đặc sản</span></button>
+          <button class="fr" data-v="quan-tay"><video src="assets/v/quan-tay.mp4" poster="assets/i/quan-tay.jpg" muted loop playsinline preload="none" data-play></video><span><b>Quần tây nam</b>Video ngắn sản phẩm</span></button>
+        </div>
+    </section>
+    <section class="nhom" id="nhom-su-kien" aria-labelledby="t-su-kien">
+      <div class="nhom-h rise"><h3 id="t-su-kien">Sự kiện</h3><p>Sân khấu, khách mời và những khoảnh khắc chỉ diễn ra một lần.</p></div>
+        <div class="hang n3 rise">
+          <button class="fr" data-v="teambuilding"><video src="assets/v/teambuilding.mp4" poster="assets/i/teambuilding.jpg" muted loop playsinline preload="none" data-play></video><span><b>Team building trên biển</b>Phim sự kiện doanh nghiệp</span></button>
+          <button class="fr" data-v="khai-truong"><video src="assets/v/khai-truong.mp4" poster="assets/i/khai-truong.jpg" muted loop playsinline preload="none" data-play></video><span><b>Khai trương showroom ô tô</b>Phim sự kiện khai trương</span></button>
+          <button class="fr" data-v="tot-nghiep"><video src="assets/v/tot-nghiep.mp4" poster="assets/i/tot-nghiep.jpg" muted loop playsinline preload="none" data-play></video><span><b>Lễ tốt nghiệp</b>Phim sự kiện nhà trường</span></button>
+        </div>
+    </section>
+    <section class="nhom" id="nhom-khong-gian-du-lich" aria-labelledby="t-khong-gian-du-lich">
+      <div class="nhom-h rise"><h3 id="t-khong-gian-du-lich">Không gian, du lịch</h3><p>Nhà ở, cảnh đẹp và flycam miền sông nước.</p></div>
+        <div class="hang n3 rise">
+          <button class="fr" data-v="noi-that"><video src="assets/v/noi-that.mp4" poster="assets/i/noi-that.jpg" muted loop playsinline preload="none" data-play></video><span><b>Nhà mới hoàn thiện</b>Phim nội thất</span></button>
+          <button class="fr" data-v="vieng-chua"><video src="assets/v/vieng-chua.mp4" poster="assets/i/vieng-chua.jpg" muted loop playsinline preload="none" data-play></video><span><b>Áo dài viếng chùa</b>Phim du lịch</span></button>
+          <button class="fr" data-v="fly"><video src="assets/v/fly.mp4" poster="assets/i/fly.jpg" muted loop playsinline preload="none" data-play></video><span><b>Mái lá bên sông</b>Flycam du lịch</span></button>
+        </div>
+    </section>
+    <!--/TAC-PHAM-->
 </section>
 
 <section class="proc" id="quy-trinh" data-scene="proc" aria-labelledby="h-qt">
@@ -222,7 +249,7 @@
   <div class="end" aria-hidden="true"><b>1</b><b>9</b><b>8</b><b>9</b><b>G</b><i></i></div>
 </footer>
 
-<dialog class="box" aria-label="Xem tác phẩm"><video controls loop playsinline></video><button type="button" class="btn">Đóng</button></dialog>
-<script src="app.js?v=8f613b65"></script>
+<dialog class="box" aria-labelledby="box-t"><video controls loop playsinline></video><div class="box-b"><p><b id="box-t"></b><span></span></p><button type="button" class="btn btn-s" data-di="-1">Phim trước</button><button type="button" class="btn btn-s" data-di="1">Phim sau</button><button type="button" class="btn btn-s dong">Đóng</button></div></dialog>
+<script src="app.js?v=77b2a4c9"></script>
 </body>
 </html>

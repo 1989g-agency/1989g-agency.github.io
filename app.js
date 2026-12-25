@@ -47,9 +47,6 @@ const S={
  open(p,el){const g=io(seg(p,.12,.72)),s=$('.reel',el).style,m=small.matches;
   s.setProperty('--t',mix(m?52:62,0,g)+'%');s.setProperty('--b',mix(m?14:5,0,g)+'%');s.setProperty('--s',mix(m?10:32,0,g)+'%');s.setProperty('--o',seg(p,.7,.8));
   rv.style.transform=`scale(${mix(1.25,1,g)})`;$('h2',el).style.transform=`translateY(${-g*12}vh)`},
- works(p,el){if(small.matches){$('.strip').style.transform='';return}
-  const st=$('.strip'),d=st.scrollWidth-innerWidth;st.style.transform=`translateX(${-p*d}px) skewX(${cl(vel*-.05,-3,3)}deg)`;
-  $$('.fr',st).forEach((f,i)=>{const c=(f.offsetLeft+f.offsetWidth/2-p*d)/innerWidth-.5;if(Math.abs(c)<1.1)f.firstElementChild.style.transform=`scale(1.12) translateX(${(-c*7).toFixed(2)}%)`})},
  proc(p,el){const n=5,i=Math.min(n-1,Math.floor(p*n));
   if(i!==S._i){S._i=i;[$$('.steps li'),$$('.mon img')].forEach(L=>L.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('was',j<i)}))}
   const q=p*100;$$('.tr i',el).forEach(c=>{const a=+c.style.getPropertyValue('--a'),b=+c.style.getPropertyValue('--b');c.style.setProperty('--k',seg(q,a,b))});
@@ -59,12 +56,13 @@ const S={
 const sc=$$('[data-scene]').map(el=>({el,fn:S[el.dataset.scene],p:null}));
 const heroEl=$('.hero');const pars=$$('[data-par]'),panels=$$('.panel'),tc=$('.tc span'),nav=$('.nav');
 let ly=scrollY,vel=0;
-let lt=performance.now();const bk=$('.book');
+let lt=performance.now();const bk=$('.book'),wk=$('.works');
 function frame(now){
  const dt=Math.min(.1,Math.max(0,(now-lt)/1000));lt=now;const k=1-Math.exp(-dt*9),k2=1-Math.exp(-dt*4);
  const y=scrollY,h=innerHeight;vel+=((y-ly)-vel)*k;
- if(Math.abs(y-ly)>3){nav.classList.toggle('hide',y>ly&&y>h*.6);nav.classList.toggle('solid',y>h*2.6)}ly=y;
- cx+=(mx-cx)*k2;cy+=(my-cy)*k2;tc.parentNode.style.opacity=bk.getBoundingClientRect().top<h?0:1;
+ const wr=wk.getBoundingClientRect(),inw=wr.top<h*.5&&wr.bottom>h*.5;
+ if(Math.abs(y-ly)>3){nav.classList.toggle('hide',y>ly&&y>h*.6||wr.top<0&&wr.bottom>h*.5);nav.classList.toggle('solid',y>h*2.6)}ly=y;
+ cx+=(mx-cx)*k2;cy+=(my-cy)*k2;tc.parentNode.style.opacity=inw||bk.getBoundingClientRect().top<h?0:1;
  for(const s of sc){const r=s.el.getBoundingClientRect();const t=cl(-r.top/Math.max(1,r.height-h));
   if(s.p===null)s.p=t;s.p+=(t-s.p)*k;if(Math.abs(t-s.p)<.0004)s.p=t;
   if(r.bottom>-h&&r.top<h*2&&(s.q!==s.p||s.el===heroEl||Math.abs(vel)>.05)){s.q=s.p;s.fn(s.p,s.el)}}
@@ -81,12 +79,16 @@ if(!still){const c=$('.dust'),g=c.getContext('2d');let W,H,P;
  let on=true;new IntersectionObserver(e=>on=e[0].isIntersecting).observe($('.hero'));
  (function d(){if(on){g.clearRect(0,0,W,H);for(const p of P){p.a+=.012;p.y-=p.s;p.x+=Math.sin(p.a)*.4+cx*p.r*.6;if(p.y<-6){p.y=H+6;p.x=Math.random()*W}g.globalAlpha=.35+.4*Math.sin(p.a*2)**2;g.fillStyle=p.c;g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}}requestAnimationFrame(d)})()}
 
-/* lightbox */
-const box=$('.box'),bv=$('video',box);
-$$('.fr').forEach(b=>b.onclick=()=>{bv.src=`assets/v/${b.dataset.v}.mp4`;bv.poster=`assets/i/${b.dataset.v}.jpg`;box.showModal();if(!still)bv.play().catch(()=>{})});
-$('.btn',box).onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};box.onclose=()=>bv.pause();
-/* keyboard focus brings its frame into view in the pinned strip */
-$$('.fr').forEach(f=>f.addEventListener('focus',()=>{if(small.matches||still||!f.matches(':focus-visible'))return;const w=$('.works'),st=$('.strip'),d=st.scrollWidth-innerWidth;$('.works .stage').scrollLeft=0;scrollTo({top:w.offsetTop+cl((f.offsetLeft-innerWidth*.25)/d)*(w.offsetHeight-innerHeight)})}));
+/* lightbox: phim trước và phim sau chạy trong cả danh sách */
+const box=$('.box'),bv=$('video',box),frs=$$('.fr');let at=0;
+const mo=i=>{at=(i+frs.length)%frs.length;const b=frs[at],id=b.dataset.v,t=$('b',b).textContent;bv.src=`assets/v/${id}.mp4`;bv.poster=`assets/i/${id}.jpg`;$('#box-t').textContent=t;$('.box-b span').textContent=$('span',b).textContent.slice(t.length);if(!box.open)box.showModal();if(!still)bv.play().catch(()=>{})};
+frs.forEach((b,i)=>b.onclick=()=>mo(i));
+$$('[data-di]',box).forEach(b=>b.onclick=()=>mo(at+ +b.dataset.di));
+$('.dong',box).onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
+box.onkeydown=e=>{if(e.target===bv)return;if(e.key==='ArrowLeft')mo(at-1);if(e.key==='ArrowRight')mo(at+1)};
+box.onclose=()=>{if(!box.open)bv.pause()};
+/* thanh nhóm: đánh dấu nhóm đang xem */
+{const ln=$$('.wk-nav a'),bar=$('.wk-nav'),gio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ln.forEach(a=>{const on=a.hash==='#'+e.target.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})})}),{rootMargin:'-45% 0px -54%'});$$('.nhom').forEach(e=>gio.observe(e))}
 
 /* booking slate; số gọi và email lấy từ trang để chỉ phải sửa một chỗ */
 const hot=$('[data-nd=hotline]').textContent,mail=$('[data-nd=email]').textContent;

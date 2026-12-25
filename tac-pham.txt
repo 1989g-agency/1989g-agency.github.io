@@ -1,12 +1,26 @@
-# CÁC TÁC PHẨM TRÊN CUỘN PHIM, hiện theo đúng thứ tự từ trên xuống
+# CÁC TÁC PHẨM, CHIA THEO NHÓM
+# [Tên nhóm | một câu giới thiệu nhóm]
 # mã video | tên | mô tả ngắn | ngang hoặc doc
-# Đổi chỗ dòng để đổi thứ tự. Thêm # ở đầu dòng để tạm ẩn.
+# Muốn chuyển nhóm hay đổi thứ tự thì chuyển dòng. Phim ngang đứng đầu nhóm được hiện khung lớn.
+# Thêm # ở đầu dòng để tạm ẩn. Nhóm không còn phim nào sẽ tự ẩn.
 
-vo | Đối kháng | TVC phòng tập võ | ngang
-nhan | Bộ nhẫn | Video ngắn trang sức | doc
-showroom | Căn nhà ánh đèn | Phim nội thất | ngang
-dalat | Đường lên Đà Lạt | Video du lịch | doc
-le | Khai giảng, tốt nghiệp | Phim sự kiện nhà trường | ngang
-monan | Món nóng ven sông | Video ngắn nhà hàng | doc
+[Phim doanh nghiệp | Nhà xưởng, sản phẩm và con người, kể thành phim để khách hàng xem hết.]
+doi-khang | Đối kháng | TVC phòng tập võ | ngang
+cau-hang | Cẩu máy vào nhà xưởng | Phim doanh nghiệp vận tải | ngang
+lua-gao | Từ đồng lúa đến kho gạo | TVC doanh nghiệp gạo | ngang
+
+[Video ngắn | Khung dọc cho TikTok, Reels và Shorts.]
+nhat-binh | Nhật bình giữa chợ đêm | Video ngắn cổ phục | doc
+ao-dai-vang | Áo dài và kiềng vàng | Video ngắn trang sức | doc
+banh-phong | Nghề bánh phồng tôm | Video ngắn đặc sản | doc
+quan-tay | Quần tây nam | Video ngắn sản phẩm | doc
+
+[Sự kiện | Sân khấu, khách mời và những khoảnh khắc chỉ diễn ra một lần.]
+teambuilding | Team building trên biển | Phim sự kiện doanh nghiệp | ngang
+khai-truong | Khai trương showroom ô tô | Phim sự kiện khai trương | ngang
+tot-nghiep | Lễ tốt nghiệp | Phim sự kiện nhà trường | ngang
+
+[Không gian, du lịch | Nhà ở, cảnh đẹp và flycam miền sông nước.]
+noi-that | Nhà mới hoàn thiện | Phim nội thất | ngang
+vieng-chua | Áo dài viếng chùa | Phim du lịch | ngang
 fly | Mái lá bên sông | Flycam du lịch | ngang
-nha | Phòng khách buổi sáng | Phim bất động sản | ngang

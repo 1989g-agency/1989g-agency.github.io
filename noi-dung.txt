@@ -18,7 +18,7 @@ video_ngan_mo_ta: Khung dọc cho TikTok, Reels và Shorts. Câu mở đầu gi�
 video_ngan_gom: Xây kênh TikTok, fanpage | Video review, có lời đọc | Quay và chụp sản phẩm
 su_kien: Quay sự kiện
 su_kien_mo_ta: Sự kiện chỉ diễn ra một lần. Đội quay bắt trọn sân khấu, khách mời và những khoảnh khắc không có trong kịch bản.
-su_kien_gom: Hội thảo, gala, tri ân | Khai trương, khai giảng, tốt nghiệp | Lễ cưới, tiệc gia đình
+su_kien_gom: Hội thảo, gala, tri ân | Khai trương, khai giảng, tốt nghiệp | Team building, hoạt động nội bộ
 doanh_nghiep: Phim doanh nghiệp
 doanh_nghiep_mo_ta: Kể nhà xưởng, con người và cách làm việc của anh chị thành một bộ phim khách hàng xem hết.
 doanh_nghiep_gom: Phim giới thiệu công ty, TVC | Cảnh flycam toàn cảnh | Lời đọc và kịch bản chi tiết
