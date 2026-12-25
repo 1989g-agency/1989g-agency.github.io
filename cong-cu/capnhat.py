@@ -109,6 +109,19 @@ def ghep():
     for t,m,P in G:
         T.append('    <section class="nhom" id="nhom-%s" aria-labelledby="t-%s">\n      <div class="nhom-h rise"><h3 id="t-%s">%s</h3>%s</div>\n%s\n    </section>'%(ma(t),ma(t),ma(t),esc(t),'<p>%s</p>'%esc(m) if m else '',xep(P)))
     s=re.sub(r'<!--TAC-PHAM-->.*?<!--/TAC-PHAM-->',lambda m:'<!--TAC-PHAM-->\n'+'\n'.join(T)+'\n    <!--/TAC-PHAM-->',s,flags=re.S)
+    K=[]
+    for i,x in enumerate((R/'khach-hang.txt').read_text('utf-8').splitlines(),1):
+        x=x.strip()
+        if not x or x.startswith('#'):continue
+        p=[y.strip() for y in x.split('|')]
+        if len(p)!=3 or not p[1]:loi('khach-hang.txt dòng %d phải có dạng: mã logo | tên khách | lĩnh vực.'%i)
+        if p[0]=='-':o='<strong>%s</strong>'%esc(p[1])
+        else:
+            f=next((e for e in('.webp','.svg','.png') if (R/'assets/logo'/(p[0]+e)).exists()),None) if re.fullmatch(r'[\w-]+',p[0]) else None
+            if not f:loi('khach-hang.txt dòng %d: không có logo "%s" trong assets/logo.'%(i,p[0]))
+            o='<img src="assets/logo/%s%s" alt="" loading="lazy">'%(p[0],f)
+        K.append('    <li class="rise"><span>%s</span>%s%s</li>'%(o,'' if p[0]=='-' else '<b>%s</b>'%esc(p[1]),esc(p[2])))
+    s=re.sub(r'<!--KHACH-HANG-->.*?<!--/KHACH-HANG-->',lambda m:'<!--KHACH-HANG-->\n'+'\n'.join(K)+'\n    <!--/KHACH-HANG-->',s,flags=re.S)
     dc=R/'cong-cu/dia-chi.txt';u=dc.read_text().strip().rstrip('/')+'/' if dc.exists() else ''
     s=re.sub(r'(og:url" content=")[^"]*',lambda m:m[1]+u,s)
     s=re.sub(r'(og:image" content=")[^"]*',lambda m:m[1]+u+'assets/i/reel.jpg',s)

@@ -24,9 +24,6 @@ $$('.rise').forEach(e=>e.style.setProperty('--i',[...e.parentNode.children].filt
 const rio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{rootMargin:'0px 0px -10%'});
 $$('.rise,h2:has(.ln),.end').forEach(e=>rio.observe(e));
 
-/* waveform */
-{let d='';for(let i=0;i<200;i++){const h=(6+Math.abs(Math.sin(i*.31)*Math.sin(i*.071+1))*30).toFixed(1);d+=`M${i*2} ${20-h/2}h1.2v${h}h-1.2z`}$('.t3 svg').innerHTML=`<path d="${d}"/>`}
-
 /* scroll scenes */
 const hero={moon:$('.moon'),let:$('.letters'),b:$$('.letters b'),cam:$('.cam'),tl:$('.tl-l'),tr:$('.tl-r'),sky:$('.sky'),pr:$('.palm-r'),wa:$('.water'),cp:$('.hero-copy'),du:$('.dust')};
 let mx=0,my=0,cx=0,cy=0;
@@ -47,22 +44,18 @@ const S={
  open(p,el){const g=io(seg(p,.12,.72)),s=$('.reel',el).style,m=small.matches;
   s.setProperty('--t',mix(m?52:62,0,g)+'%');s.setProperty('--b',mix(m?14:5,0,g)+'%');s.setProperty('--s',mix(m?10:32,0,g)+'%');s.setProperty('--o',seg(p,.7,.8));
   rv.style.transform=`scale(${mix(1.25,1,g)})`;$('h2',el).style.transform=`translateY(${-g*12}vh)`},
- proc(p,el){const n=5,i=Math.min(n-1,Math.floor(p*n));
-  if(i!==S._i){S._i=i;[$$('.steps li'),$$('.mon img')].forEach(L=>L.forEach((x,j)=>{x.classList.toggle('on',j===i);x.classList.toggle('was',j<i)}))}
-  const q=p*100;$$('.tr i',el).forEach(c=>{const a=+c.style.getPropertyValue('--a'),b=+c.style.getPropertyValue('--b');c.style.setProperty('--k',seg(q,a,b))});
-  $('.t3 svg').style.setProperty('--k',seg(p,.4,1));$('.ph').style.transform=`translateX(${p*($('.tl').clientWidth-3)}px)`},
  crew(p){}
 };
 const sc=$$('[data-scene]').map(el=>({el,fn:S[el.dataset.scene],p:null}));
 const heroEl=$('.hero');const pars=$$('[data-par]'),panels=$$('.panel'),tc=$('.tc span'),nav=$('.nav');
 let ly=scrollY,vel=0;
-let lt=performance.now();const bk=$('.book'),wk=$('.works');
+let lt=performance.now();const bk=$('.kh'),wk=$('.works'),qt=$('.proc');
 function frame(now){
  const dt=Math.min(.1,Math.max(0,(now-lt)/1000));lt=now;const k=1-Math.exp(-dt*9),k2=1-Math.exp(-dt*4);
  const y=scrollY,h=innerHeight;vel+=((y-ly)-vel)*k;
- const wr=wk.getBoundingClientRect(),inw=wr.top<h*.5&&wr.bottom>h*.5;
+ const wr=wk.getBoundingClientRect(),inw=wr.top<h*.5&&wr.bottom>h*.5,qr=qt.getBoundingClientRect();
  if(Math.abs(y-ly)>3){nav.classList.toggle('hide',y>ly&&y>h*.6||wr.top<0&&wr.bottom>h*.5);nav.classList.toggle('solid',y>h*2.6)}ly=y;
- cx+=(mx-cx)*k2;cy+=(my-cy)*k2;tc.parentNode.style.opacity=inw||bk.getBoundingClientRect().top<h?0:1;
+ cx+=(mx-cx)*k2;cy+=(my-cy)*k2;tc.parentNode.style.opacity=inw||qr.top<h&&qr.bottom>0||bk.getBoundingClientRect().top<h?0:1;
  for(const s of sc){const r=s.el.getBoundingClientRect();const t=cl(-r.top/Math.max(1,r.height-h));
   if(s.p===null)s.p=t;s.p+=(t-s.p)*k;if(Math.abs(t-s.p)<.0004)s.p=t;
   if(r.bottom>-h&&r.top<h*2&&(s.q!==s.p||s.el===heroEl||Math.abs(vel)>.05)){s.q=s.p;s.fn(s.p,s.el)}}
@@ -70,7 +63,7 @@ function frame(now){
  if(!small.matches)panels.forEach((e,i)=>{const n=panels[i+1];if(!n)return;const c=cl(1-n.getBoundingClientRect().top/h);if(e._c===c)return;e._c=c;e.style.transform=`scale(${1-c*.07})`;e.style.setProperty('--dk',c*.65)});
  const f=Math.round(y/12),z=v=>String(v).padStart(2,'0');tc.textContent=`00:${z(Math.floor(f/1500))}:${z(Math.floor(f/25)%60)}:${z(f%25)}`;
  requestAnimationFrame(frame)}
-if(still){S.proc(1,$('.proc'))}else requestAnimationFrame(frame);
+if(!still)requestAnimationFrame(frame);
 
 /* dust in the REC light */
 if(!still){const c=$('.dust'),g=c.getContext('2d');let W,H,P;

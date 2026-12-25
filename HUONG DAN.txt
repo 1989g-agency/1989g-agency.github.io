@@ -14,6 +14,7 @@ Ví dụ reel.mp4 là showreel; sukien.mp4 là nền phần Quay sự kiện.
 
 SỬA CHỮ, HOTLINE, ĐỊA CHỈ:       mở noi-dung.txt
 ĐỔI NHÓM, THỨ TỰ, ẨN, ĐỔI TÊN TÁC PHẨM: mở tac-pham.txt
+THÊM, ẨN, ĐỔI KHÁCH HÀNG:          mở khach-hang.txt (logo để trong assets/logo)
 Lưu file rồi bấm đúp "CAP NHAT WEB.command".
 
 Trước khi đăng, trang xem thử tự mở. Chỉ khi gõ c và Enter thì trang mới lên mạng.

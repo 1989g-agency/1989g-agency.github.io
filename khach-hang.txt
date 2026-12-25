@@ -1,0 +1,15 @@
+# KHÁCH HÀNG, hiện theo đúng thứ tự từ trên xuống
+# mã logo | tên khách | lĩnh vực
+# Logo nằm trong assets/logo (file .webp, .png hoặc .svg), mã logo là tên file không có đuôi.
+# Chưa có logo thì ghi dấu gạch ngang (-), trang sẽ hiện tên khách bằng chữ lớn.
+# Thêm # ở đầu dòng để tạm ẩn.
+
+phuong-chau | Bệnh viện Quốc tế Phương Châu | Y tế
+phu-san | Bệnh viện Phụ sản TP. Cần Thơ | Y tế
+cara | Cara River Park | Bất động sản
+dan-phat | Đan Phát | Kiến trúc, xây dựng, nội thất
+vinfast | VinFast Quốc Việt | Ô tô
+- | Phong Kim Lan | Vàng bạc, trang sức
+rhm-sai-gon | Răng Hàm Mặt Sài Gòn | Nha khoa
+abic | Bảo hiểm Agribank Cần Thơ | Bảo hiểm
+cd-du-lich | Trường Cao đẳng Du lịch Cần Thơ | Giáo dục

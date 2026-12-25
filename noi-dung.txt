@@ -23,6 +23,11 @@ doanh_nghiep: Phim doanh nghiệp
 doanh_nghiep_mo_ta: Kể nhà xưởng, con người và cách làm việc của anh chị thành một bộ phim khách hàng xem hết.
 doanh_nghiep_gom: Phim giới thiệu công ty, TVC | Cảnh flycam toàn cảnh | Lời đọc và kịch bản chi tiết
 
+# DỰ ÁN VÀ KHÁCH HÀNG (danh sách nằm ở tac-pham.txt và khach-hang.txt)
+du_an: Dự án thực hiện
+khach_hang: Khách hàng
+khach_hang_mo_ta: Những thương hiệu đã tin tưởng giao cho 1989G ghi hình.
+
 # QUY TRÌNH
 quy_trinh: Từ ý tưởng tới bản giao
 buoc_1: Nghe
