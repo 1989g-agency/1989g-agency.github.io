@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="style.css?v=3bd68812">
+<link rel="stylesheet" href="style.css?v=434ebedb">
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -216,7 +216,7 @@
   <div class="bk-l">
     <h2 id="h-dl" class="big rise" data-nd="dat_lich">Đập bảng, bắt đầu.</h2>
     <p class="rise" data-nd="dat_lich_mo_ta">Điền tấm bảng này rồi gửi cho 1989G. Đội sẽ gọi lại để trao đổi kịch bản và báo giá.</p>
-    <form id="f" class="rise" novalidate>
+    <form id="f" class="rise" data-sheet="" novalidate>
       <fieldset><legend>Anh chị cần quay gì?</legend>
         <div class="chips">
           <label><input type="radio" name="loai" value="Video ngắn" checked><span>Video ngắn</span></label>
@@ -227,7 +227,10 @@
       </fieldset>
       <div class="two">
         <label>Thương hiệu<input type="text" name="ten" autocomplete="organization" maxlength="40"></label>
+        <label>Số điện thoại<input type="tel" name="sdt" autocomplete="tel" maxlength="20" required></label>
         <label>Ngày quay dự kiến<input type="date" name="ngay"></label>
+        <label>Ghi chú<input type="text" name="ghichu" maxlength="300"></label>
+        <label class="bay" aria-hidden="true">Bỏ trống ô này<input type="text" name="web" tabindex="-1" autocomplete="off"></label>
       </div>
       <div class="acts">
         <button class="btn btn-k" type="submit">Gửi qua email</button>
@@ -258,6 +261,6 @@
 </footer>
 
 <dialog class="box" aria-labelledby="box-t"><video controls loop playsinline></video><div class="box-b"><p><b id="box-t"></b><span></span></p><button type="button" class="btn btn-s" data-di="-1">Phim trước</button><button type="button" class="btn btn-s" data-di="1">Phim sau</button><button type="button" class="btn btn-s dong">Đóng</button></div></dialog>
-<script src="app.js?v=e485afce"></script>
+<script src="app.js?v=4872798b"></script>
 </body>
 </html>

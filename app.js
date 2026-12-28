@@ -54,7 +54,7 @@ function frame(now){
  const dt=Math.min(.1,Math.max(0,(now-lt)/1000));lt=now;const k=1-Math.exp(-dt*9),k2=1-Math.exp(-dt*4);
  const y=scrollY,h=innerHeight;vel+=((y-ly)-vel)*k;
  const wr=wk.getBoundingClientRect(),inw=wr.top<h*.5&&wr.bottom>h*.5,qr=qt.getBoundingClientRect();
- if(Math.abs(y-ly)>3){nav.classList.toggle('hide',y>ly&&y>h*.6||wr.top<0&&wr.bottom>h*.5);nav.classList.toggle('solid',y>h*2.6)}ly=y;
+ if(Math.abs(y-ly)>3){nav.classList.toggle('solid',y>40)}ly=y;
  cx+=(mx-cx)*k2;cy+=(my-cy)*k2;tc.parentNode.style.opacity=inw||qr.top<h&&qr.bottom>0||bk.getBoundingClientRect().top<h?0:1;
  for(const s of sc){const r=s.el.getBoundingClientRect();const t=cl(-r.top/Math.max(1,r.height-h));
   if(s.p===null)s.p=t;s.p+=(t-s.p)*k;if(Math.abs(t-s.p)<.0004)s.p=t;
@@ -83,16 +83,31 @@ box.onclose=()=>{if(!box.open)bv.pause()};
 /* thanh nhóm: đánh dấu nhóm đang xem */
 {const ln=$$('.wk-nav a'),bar=$('.wk-nav'),gio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;ln.forEach(a=>{const on=a.hash==='#'+e.target.id;on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current');if(on&&bar.scrollWidth>bar.clientWidth)bar.scrollTo({left:a.offsetLeft-bar.clientWidth/2+a.offsetWidth/2,behavior:still?'auto':'smooth'})})}),{rootMargin:'-45% 0px -54%'});$$('.nhom').forEach(e=>gio.observe(e))}
 
+/* menu trên cùng: gạch đỏ dưới mục đang xem */
+{const ln=$$('.nav nav a'),o=new IntersectionObserver(es=>es.forEach(e=>{const a=ln.find(a=>a.hash==='#'+e.target.id);e.isIntersecting?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')}),{rootMargin:'-45% 0px -54%'});ln.forEach(a=>o.observe($(a.hash)))}
+
 /* booking slate; số gọi và email lấy từ trang để chỉ phải sửa một chỗ */
 const hot=$('[data-nd=hotline]').textContent,mail=$('[data-nd=email]').textContent;
 const f=$('#f'),sl=$('.slate'),msg=$('.msg');let take=1;
-const val=()=>{const d=new FormData(f),n=d.get('ngay');return{loai:d.get('loai'),ten:(d.get('ten')||'').trim(),ngay:n?n.split('-').reverse().join('/'):''}};
+const val=()=>{const d=new FormData(f),n=d.get('ngay');return{loai:d.get('loai'),sdt:(d.get('sdt')||'').trim(),ghichu:(d.get('ghichu')||'').trim(),ten:(d.get('ten')||'').trim(),ngay:n?n.split('-').reverse().join('/'):''}};
 const clap=()=>{sl.classList.remove('clap');void sl.offsetWidth;sl.classList.add('clap')};
 const draw=()=>{const v=val();$('.s-name').textContent=v.ten||'Thương hiệu của anh chị';$('.s-type').textContent=v.loai;$('.s-date').textContent=v.ngay||'Chưa chọn'};
 f.addEventListener('input',draw);
 f.addEventListener('change',()=>{draw();$('.s-take').textContent=++take;clap()});
 new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){clap();o.disconnect()}},{threshold:.6}).observe(sl);
-const text=()=>{const v=val();return `Chào 1989G,\n\nMình muốn đặt lịch quay.\nThương hiệu: ${v.ten||'(sẽ trao đổi)'}\nLoại phim: ${v.loai}\nNgày quay dự kiến: ${v.ngay||'(chưa chốt)'}\n\nNhờ 1989G liên hệ lại để trao đổi kịch bản và báo giá.`};
-f.onsubmit=e=>{e.preventDefault();clap();location.href=`mailto:${mail}?subject=${encodeURIComponent('Đặt lịch quay: '+val().loai)}&body=${encodeURIComponent(text())}`;msg.textContent='Đang mở ứng dụng email. Nếu không thấy, hãy chép nội dung hoặc gọi hotline.'};
+const text=()=>{const v=val();return `Chào 1989G,\n\nMình muốn đặt lịch quay.\nThương hiệu: ${v.ten||'(sẽ trao đổi)'}\nSố điện thoại: ${v.sdt||'(sẽ trao đổi)'}\nLoại phim: ${v.loai}\nNgày quay dự kiến: ${v.ngay||'(chưa chốt)'}${v.ghichu?'\nGhi chú: '+v.ghichu:''}\n\nNhờ 1989G liên hệ lại để trao đổi kịch bản và báo giá.`};
+/* gửi về Google Sheet (địa chỉ ở cong-cu/dia-chi-sheet.txt); chưa có địa chỉ thì mở email */
+const url=f.dataset.sheet,gui=$('[type=submit]',f),sd=f.elements.sdt;let ban=false;
+gui.textContent=url?'Gửi cho 1989G':'Gửi qua email';
+sd.oninput=()=>sd.removeAttribute('aria-invalid');
+f.onsubmit=async e=>{e.preventDefault();if(ban)return;
+ if(!/^(\+?84|0)\d{9,10}$/.test(sd.value.replace(/[\s.\-()]/g,''))){sd.setAttribute('aria-invalid','true');sd.focus();msg.textContent='Anh chị nhập giúp số điện thoại đúng để 1989G gọi lại.';return}
+ clap();
+ if(!url){location.href=`mailto:${mail}?subject=${encodeURIComponent('Đặt lịch quay: '+val().loai)}&body=${encodeURIComponent(text())}`;msg.textContent='Đang mở ứng dụng email. Nếu không thấy, hãy chép nội dung hoặc gọi hotline.';return}
+ ban=true;gui.disabled=true;msg.textContent='Đang gửi...';
+ try{const r=await fetch(url,{method:'POST',body:new URLSearchParams(new FormData(f)),signal:AbortSignal.timeout(20000)});
+  if(!(await r.json()).ok)throw 0;f.reset();draw();msg.textContent='Đã gửi. 1989G sẽ gọi lại cho anh chị.'}
+ catch{msg.textContent=`Chưa gửi được. Anh chị thử lại hoặc gọi ${hot} giúp mình.`}
+ ban=false;gui.disabled=false};
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(text());msg.textContent='Đã chép. Dán vào tin nhắn gửi 1989G.'}catch{msg.textContent=`Trình duyệt chặn sao chép. Anh chị gọi ${hot} giúp mình.`}};
 })();

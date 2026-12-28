@@ -125,6 +125,9 @@ def ghep():
     dc=R/'cong-cu/dia-chi.txt';u=dc.read_text().strip().rstrip('/')+'/' if dc.exists() else ''
     s=re.sub(r'(og:url" content=")[^"]*',lambda m:m[1]+u,s)
     s=re.sub(r'(og:image" content=")[^"]*',lambda m:m[1]+u+'assets/i/reel.jpg',s)
+    ds=R/'cong-cu/dia-chi-sheet.txt';su=ds.read_text().strip() if ds.exists() else ''
+    if su and not re.fullmatch(r'https://script\.google\.com/macros/s/[\w-]+/exec',su):loi('cong-cu/dia-chi-sheet.txt phải là địa chỉ dạng https://script.google.com/macros/s/.../exec')
+    s=re.sub(r'data-sheet="[^"]*"','data-sheet="%s"'%su,s)
     for f in('style.css','app.js'):
         h=hashlib.md5((R/f).read_bytes()).hexdigest()[:8];s=re.sub(r'"%s(\?v=\w+)?"'%re.escape(f),'"%s?v=%s"'%(f,h),s)
     (R/'index.html').write_text(s,'utf-8');print('  Đã ghép chữ và %d tác phẩm.'%n);return u
